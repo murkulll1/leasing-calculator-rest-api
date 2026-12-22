@@ -1,0 +1,10 @@
+digraph G {
+ graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.8", fontname="Arial", label="Логическая схема базы данных SQLite", labelloc=t, fontsize=18];
+ node [shape=record, color="#333333", fontname="Arial", fontsize=10, margin="0.10"];
+ edge [color="#444444", arrowsize=0.8, fontname="Arial", fontsize=9];
+ users [label="{users|id PK\lusername UNIQUE\lpassword_salt\lpassword_hash\lrole: user/admin\lcreated_at\l}"];
+ sessions [label="{sessions|id PK\luser_id FK\ltoken_hash UNIQUE\lexpires_at\lcreated_at\l}"];
+ calculations [label="{calculations|id PK\luser_id FK\lmode\lrequest_json\lresult_json\lcreated_at\l}"];
+ users -> sessions [label="1 : N"];
+ users -> calculations [label="1 : N"];
+}

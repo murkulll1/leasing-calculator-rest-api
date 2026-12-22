@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.65", fontname="Arial", label="Структура REST API калькулятора лизинговых платежей", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded", color="#333333", fontname="Arial", fontsize=10, margin="0.14,0.10"];
+  edge [color="#444444", arrowsize=0.8, fontname="Arial", fontsize=9];
+  client [label="Клиент\n(curl / браузер / Postman)"];
+  server [label="HTTP-сервер\nBoost.Beast / main.cpp"];
+  auth [label="Авторизация\nBearer-токен / PBKDF2"];
+  calc [label="Расчётный модуль\nvariant_mine.hpp"];
+  db [shape=cylinder, style="", label="SQLite\nusers / sessions / calculations"];
+  dto [label="Структуры данных\ntask.hpp"];
+  response [label="JSON-ответ\nрезультаты / ошибки"];
+  client -> server [label="HTTP + JSON"];
+  server -> auth [label="защищённые маршруты"];
+  auth -> db [label="проверка сессии"];
+  server -> dto [label="разбор входа"];
+  dto -> calc [label="валидные параметры"];
+  calc -> db [label="сохранение расчёта"];
+  calc -> response [label="результат"];
+  db -> response [label="история / пользователи"];
+  response -> server [label="JSON"];
+  server -> client [label="HTTP status + JSON"];
+}

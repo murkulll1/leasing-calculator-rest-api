@@ -1,0 +1,28 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.25", ranksep="0.34", fontname="Arial", label="Блок-схема обратного расчёта", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded", color="#333333", fontname="Arial", fontsize=10, margin="0.14,0.08"];
+  edge [color="#444444", arrowsize=0.8, fontname="Arial", fontsize=9];
+  start [shape=oval,label="Начало"];
+  input [shape=parallelogram,label="Получить лимит платежа, аванс,\nставку, срок и комиссию"];
+  check [shape=diamond,label="Параметры\nкорректны?"];
+  invalid [label="Вернуть ошибку 400\nс описанием параметра"];
+  calc1 [label="Рассчитать месячную ставку i"];
+  calc2 [shape=diamond,label="Ставка равна нулю?"];
+  zero [label="Fmax = M · n"];
+  positive [label="Fmax = M · (1 − (1+i)⁻ⁿ) / i"];
+  calc3 [label="Pmax = Fmax / (1 − a/100)\nAmax = Pmax · a/100"];
+  calc4 [label="Рассчитать общую сумму выплат\nи переплату"];
+  save [label="Сохранить запрос и результат в SQLite"];
+  output [shape=parallelogram,label="Вернуть JSON с максимальной стоимостью"];
+  end [shape=oval,label="Конец запроса"];
+  start -> input -> check;
+  check -> calc1 [label="Да"];
+  check -> invalid [label="Нет"];
+  invalid -> end;
+  calc1 -> calc2;
+  calc2 -> zero [label="Да"];
+  calc2 -> positive [label="Нет"];
+  zero -> calc3;
+  positive -> calc3;
+  calc3 -> calc4 -> save -> output -> end;
+}
